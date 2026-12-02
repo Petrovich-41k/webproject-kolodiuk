@@ -1,0 +1,19 @@
+@use '../abstracts/variables' as *;
+
+.alert {
+    padding: $space * 2;
+    border-radius: $radius;
+    border: 1px solid currentColor;
+
+    &--success {
+        color: var(--color-success);
+    }
+
+    &--error {
+        color: var(--color-error);
+    }
+
+    &--warning {
+        color: var(--color-warning);
+    }
+}

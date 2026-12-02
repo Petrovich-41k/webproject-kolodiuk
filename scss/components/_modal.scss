@@ -1,0 +1,36 @@
+@use '../abstracts/variables' as *;
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    &--open {
+        display: grid;
+        place-items: center;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: var(--color-overlay);
+    }
+
+    &__window {
+        position: relative;
+        width: min(90%, 500px);
+        padding: $space * 3;
+        background: var(--color-surface);
+        color: var(--color-text);
+        border-radius: $radius;
+        box-shadow: $shadow;
+    }
+
+    &__close {
+        position: absolute;
+        top: $space;
+        right: $space;
+        cursor: pointer;
+    }
+}

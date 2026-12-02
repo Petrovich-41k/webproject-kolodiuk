@@ -1,0 +1,29 @@
+{
+  "name": "webproject-kolodiuk",
+  "version": "1.0.0",
+  "description": "Автор: Колодюк Іван  \r Група: 5-ІПБ  \r Дисципліна: Вебтехнології та вебдизайн",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "css": "sass scss/main.scss css/main.css --watch --style=expanded",
+    "build:css": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Petrovich-41k/webproject-kolodiuk.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Petrovich-41k/webproject-kolodiuk/issues"
+  },
+  "homepage": "https://github.com/Petrovich-41k/webproject-kolodiuk#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

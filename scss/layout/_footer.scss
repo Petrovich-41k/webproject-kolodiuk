@@ -1,0 +1,7 @@
+@use '../abstracts/mixins' as *;
+
+body {
+    & > p:last-child {
+        @include text-truncate(3);
+    }
+}

@@ -2,8 +2,7 @@
 @use '../abstracts/mixins' as *;
 
 h1 {
-    color: $color-primary;
-
+   color: var(--color-primary);
     @include respond-to(tablet) {
         @include flex-center();
     }

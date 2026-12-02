@@ -1,7 +1,7 @@
 @use '../abstracts/variables' as *;
 
 body {
-    background-color: $color-bg;
+    background-color: var(--color-bg);
     text-align: center;
     padding: $space * 5;
 }

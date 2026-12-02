@@ -2,7 +2,7 @@
 
 body {
     font-family: $font-base;
-    color: $color-text;
+    color: var(--color-text);
 }
 
 p {

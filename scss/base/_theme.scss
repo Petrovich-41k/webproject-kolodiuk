@@ -1,0 +1,30 @@
+@use '../abstracts/variables' as *;
+
+:root {
+    --color-bg: #{$color-bg};
+    --color-text: #{$color-text};
+    --color-primary: #{$color-primary};
+    --color-secondary: #{$color-secondary};
+    --color-border: #{$color-border};
+    --color-surface: #ffffff;
+    --color-on-primary: #ffffff;
+    --color-on-secondary: #222222;
+    --color-success: #166534;
+    --color-error: #b91c1c;
+    --color-warning: #854d0e;
+    --color-overlay: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] {
+    --color-bg: #12181b;
+    --color-text: #e8eaed;
+    --color-primary: #93c5fd;
+    --color-secondary: #fbbf24;
+    --color-border: #64748b;
+    --color-surface: #1e293b;
+    --color-on-primary: #12181b;
+    --color-on-secondary: #12181b;
+    --color-success: #86efac;
+    --color-error: #fca5a5;
+    --color-warning: #fde68a;
+}

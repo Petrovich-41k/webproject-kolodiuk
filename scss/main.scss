@@ -1,5 +1,6 @@
 @use 'abstracts/variables' as *;
 @use 'abstracts/mixins' as *;
+@use 'base/theme';
 @use 'base/reset';
 @use 'base/typography';
 @use 'layout/header';

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кінокаталог — UI-кіт</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="ui-kit">
+
+    <h1>Кінокаталог — UI-кіт</h1>
+    <p>Колодюк Іван, група 5-ІПБ</p>
+
+    <button class="button button--primary" id="theme">
+        Змінити тему
+    </button>
+
+    <section class="ui-kit__section">
+        <h2>Навігація</h2>
+        <nav class="nav">
+            <a class="nav__link nav__link--active" href="#buttons">
+                Головна
+            </a>
+            <a class="nav__link" href="#movies">Каталог</a>
+            <a class="nav__link" href="#forms">Пошук</a>
+        </nav>
+    </section>
+
+    <section class="ui-kit__section" id="buttons">
+        <h2>Кнопки</h2>
+        <div class="ui-kit__row">
+            <button class="button button--primary">Основна</button>
+            <button class="button button--secondary">Додаткова</button>
+            <button class="button button--ghost">Прозора</button>
+            <button class="button button--primary" disabled>
+                Вимкнена
+            </button>
+        </div>
+    </section>
+
+    <section class="ui-kit__section" id="forms">
+        <h2>Поля введення</h2>
+
+        <div class="field">
+            <label class="field__label" for="search">
+                Назва фільму
+            </label>
+            <input class="field__input" id="search"
+                   placeholder="Пошук фільму">
+        </div>
+
+        <div class="field field--invalid">
+            <label class="field__label" for="email">Електронна пошта</label>
+            <input class="field__input" id="email"
+                   value="incorrect" aria-invalid="true"
+                   aria-describedby="email-error">
+            <span class="field__error" id="email-error">
+                Помилка: некоректна електронна пошта
+            </span>
+        </div>
+
+        <div class="field field--disabled">
+            <label class="field__label" for="disabled">Вимкнене поле</label>
+            <input class="field__input" id="disabled" disabled>
+        </div>
+    </section>
+
+   <section class="ui-kit__section" id="movies">
+    <h2>Каталог фільмів</h2>
+
+    <div class="ui-kit__grid">
+
+        <article class="card card--featured">
+            <div class="card__image poster poster--starwars">
+                STAR WARS III
+            </div>
+            <h3 class="card__title">Зоряні війни: Помста ситхів</h3>
+            <p class="card__text">Фантастика · 2005</p>
+            <div class="card__footer">
+                <button class="button button--primary">Детальніше</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card__image poster poster--rings">THE LORD OF THE RINGS</div>
+            <h3 class="card__title">Братерство персня</h3>
+            <p class="card__text">Фентезі · 2001</p>
+        </article>
+
+        <article class="card">
+            <div class="card__image poster poster--rings">THE TWO TOWERS</div>
+            <h3 class="card__title">Дві вежі</h3>
+            <p class="card__text">Фентезі · 2002</p>
+        </article>
+
+        <article class="card">
+            <div class="card__image poster poster--rings">THE RETURN OF THE KING</div>
+            <h3 class="card__title">Повернення короля</h3>
+            <p class="card__text">Фентезі · 2003</p>
+        </article>
+
+        <article class="card">
+            <div class="card__image poster poster--hobbit">THE HOBBIT</div>
+            <h3 class="card__title">Несподівана подорож</h3>
+            <p class="card__text">Фентезі · 2012</p>
+        </article>
+
+        <article class="card">
+            <div class="card__image poster poster--hobbit">THE DESOLATION OF SMAUG</div>
+            <h3 class="card__title">Пустка Смога</h3>
+            <p class="card__text">Фентезі · 2013</p>
+        </article>
+
+        <article class="card">
+            <div class="card__image poster poster--hobbit">THE BATTLE OF THE FIVE ARMIES</div>
+            <h3 class="card__title">Битва п'яти воїнств</h3>
+            <p class="card__text">Фентезі · 2014</p>
+        </article>
+
+    </div>
+</section>
+
+    <section class="ui-kit__section">
+        <h2>Повідомлення</h2>
+        <div class="alert alert--success">Успішно: фільм додано.</div>
+        <div class="alert alert--error">Помилка: дані некоректні.</div>
+        <div class="alert alert--warning">Увага: перевірте дані.</div>
+    </section>
+
+    <section class="ui-kit__section">
+        <h2>Модальне вікно</h2>
+        <button class="button button--primary" id="open">
+            Відкрити вікно
+        </button>
+    </section>
+
+    <div class="modal" id="modal">
+        <div class="modal__overlay" id="overlay"></div>
+        <div class="modal__window" role="dialog"
+             aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal__close button button--ghost"
+                    id="close" aria-label="Закрити">×</button>
+            <h2 id="modal-title">Інформація про фільм</h2>
+            <p>Демонстрація модального вікна Кінокаталогу.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('theme').onclick = () => {
+            const html = document.documentElement;
+            html.dataset.theme =
+                html.dataset.theme === 'dark' ? 'light' : 'dark';
+        };
+
+        const modal = document.getElementById('modal');
+        const openButton = document.getElementById('open');
+        const closeButton = document.getElementById('close');
+
+        function closeModal() {
+            modal.classList.remove('modal--open');
+            openButton.focus();
+        }
+
+        openButton.onclick = () => {
+            modal.classList.add('modal--open');
+            closeButton.focus();
+        };
+
+        closeButton.onclick = closeModal;
+        document.getElementById('overlay').onclick = closeModal;
+
+        document.addEventListener('keydown', event => {
+            if (modal.classList.contains('modal--open')) {
+                if (event.key === 'Escape') closeModal();
+                if (event.key === 'Tab') {
+                    event.preventDefault();
+                    closeButton.focus();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

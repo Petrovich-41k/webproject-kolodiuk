@@ -39,3 +39,26 @@
         transform: translateY(-3px);
     }
 }
+
+.poster {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: white;
+
+    &--starwars {
+        background: linear-gradient(135deg, #09090b, #991b1b);
+    }
+
+    &--rings {
+        background: linear-gradient(135deg, #172820, #735519);
+    }
+
+    &--hobbit {
+        background: linear-gradient(135deg, #164e36, #624323);
+    }
+}

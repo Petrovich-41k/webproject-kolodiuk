@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html lang="uk">
-<link rel="stylesheet" href="css/main.css">
 <head>
     <meta charset="UTF-8">
-    <title>Вебпроєкт Колодюка</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Кінокаталог Колодюка</title>
 </head>
-<body>
-    <h1>Наскрізний вебпроєкт</h1>
-    <p>Навчальний проєкт з вебтехнологій та вебдизайну</p>
+<body class="ui-kit">
+
+    <h1>Кінокаталог</h1>
     <p>Автор: Колодюк Іван, група 5-ІПБ</p>
-<script type="module" src="js/main.js"></script>
+
+    <section class="ui-kit__section">
+        <h2>Каталог фільмів</h2>
+        <div class="ui-kit__grid" id="catalog"></div>
+    </section>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,8 +1,10 @@
+@use '../abstracts/variables' as *;
+
 body {
-    font-family: Arial, sans-serif;
-    color: #333;
+    font-family: $font-base;
+    color: $color-text;
 }
 
 p {
-    font-size: 18px;
+    font-size: $fs-base;
 }

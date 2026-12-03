@@ -7,6 +7,7 @@ import { CategoryFilter } from './components/CategoryFilter.jsx';
 import { Store } from './services/store.js';
 import { movies, genres } from './data/movies.js';
 import { Modal } from './components/Modal.jsx';
+import { FeedbackForm } from './components/FeedbackForm.jsx';
 
 const store = new Store(movies);
 
@@ -71,6 +72,7 @@ export default function App() {
         onClose={() => setSelectedMovie(null)}
     />
 )}
+<FeedbackForm />
             <Footer />
         </main>
     );

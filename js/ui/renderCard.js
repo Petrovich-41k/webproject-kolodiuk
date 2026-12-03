@@ -23,7 +23,7 @@ export function renderCard(movie) {
 
             <div class="card__footer">
                 <button class="button button--primary"
-                        data-id="${movie.id}">
+                        data-action="open" data-id="${movie.id}">
                     Детальніше
                 </button>
             </div>

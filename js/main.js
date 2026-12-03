@@ -47,3 +47,20 @@ genreButtons.forEach(button => {
 });
 
 update();
+catalog.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action]');
+
+    if (!button) return;
+
+    const { action, id } = button.dataset;
+
+    if (action === 'open') {
+        const movie = store.byId(Number(id));
+        alert(movie.getInfo());
+    }
+});
+catalog.querySelectorAll('[data-action]').forEach(button => {
+    button.addEventListener('click', () => {
+        console.log('Прямий обробник працює');
+    });
+});

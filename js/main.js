@@ -30,7 +30,7 @@ function update() {
     if (state.status === 'error') {
         catalog.innerHTML = `
             <div class="alert alert--error">
-                Не вдалося завантажити фільми.
+                ${state.error}
                 <button class="button button--primary" id="retry">
                     Повторити
                 </button>
@@ -182,6 +182,25 @@ form.addEventListener('input', (event) => {
         clearError(event.target);
     }
 });
+function getErrorMessage(error) {
+    if (!navigator.onLine || error instanceof TypeError) {
+        return "Немає з'єднання з мережею";
+    }
+
+    if (error.status === 404) {
+        return 'Дані не знайдено (404)';
+    }
+
+    if (error.status === 401 || error.status === 403) {
+        return 'Немає доступу до ресурсу';
+    }
+
+    if (error.status >= 500) {
+        return 'Сервер тимчасово недоступний';
+    }
+
+    return 'Не вдалося завантажити фільми';
+}
 async function load() {
     controller?.abort();
     controller = new AbortController();
@@ -207,7 +226,7 @@ async function load() {
         state = {
             ...state,
             status: 'error',
-            error: error.message
+            error: getErrorMessage(error)
         };
     }
 

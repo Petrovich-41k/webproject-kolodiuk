@@ -6,14 +6,16 @@ async function request(path, options = {}) {
     const response = await fetch(`${BASE_URL}${path}`, options);
 
     if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-    }
+    const error = new Error(`HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+}
 
     return response.json();
 }
 
 export async function getRawMovies(query = '', options = {}) {
-    return request(`/Movies?q=${encodeURIComponent(query)}`, options);
+   return request(`/Movies?q=${encodeURIComponent(query)}`, options);
 }
 
 export function toMovie(raw) {

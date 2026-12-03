@@ -1,19 +1,47 @@
-import { movies } from './data/movies.js';
+
 import { Store } from './services/store.js';
 import { renderList } from './ui/renderList.js';
 import { validate } from './utils/validate.js';
+import { getMovies } from './services/api.js';
 
-const store = new Store(movies);
+let store = new Store([]);
 const catalog = document.querySelector('#catalog');
 const search = document.querySelector('#search');
 const genreButtons = document.querySelectorAll('[data-genre]');
 
 let state = {
     query: '',
-    category: null
+    category: null,
+    status: 'idle',
+    error: null
 };
 
 function update() {
+    if (state.status === 'loading') {
+        catalog.innerHTML = `
+            <div class="alert alert--warning">
+                Завантаження фільмів...
+            </div>
+        `;
+        return;
+    }
+
+    if (state.status === 'error') {
+        catalog.innerHTML = `
+            <div class="alert alert--error">
+                Не вдалося завантажити фільми.
+                <button class="button button--primary" id="retry">
+                    Повторити
+                </button>
+            </div>
+        `;
+
+        document.querySelector('#retry')
+            .addEventListener('click', load);
+
+        return;
+    }
+
     const list = store.search(state.query)
         .filter(movie =>
             !state.category || movie.genre_id === state.category
@@ -148,3 +176,23 @@ form.addEventListener('input', (event) => {
         clearError(event.target);
     }
 });
+async function load() {
+    state = { ...state, status: 'loading', error: null };
+    update();
+
+    try {
+        const items = await getMovies();
+
+        store = new Store(items);
+        state = { ...state, status: 'success' };
+
+        console.log('Завантажено фільмів:', items.length);
+    } catch (error) {
+        state = { ...state, status: 'error', error: error.message };
+        console.error(error);
+    }
+
+    update();
+}
+
+load();

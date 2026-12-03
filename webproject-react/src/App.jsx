@@ -6,6 +6,7 @@ import { SearchField } from './components/SearchField.jsx';
 import { CategoryFilter } from './components/CategoryFilter.jsx';
 import { Store } from './services/store.js';
 import { movies, genres } from './data/movies.js';
+import { Modal } from './components/Modal.jsx';
 
 const store = new Store(movies);
 
@@ -14,6 +15,7 @@ export default function App() {
     const [category, setCategory] = useState(null);
     const [sort, setSort] = useState('title');
     const [status, setStatus] = useState('success');
+    const [selectedMovie, setSelectedMovie] = useState(null);
 
     const items = store.search(query)
         .filter(movie => !category || movie.genre_id === category)
@@ -24,9 +26,8 @@ export default function App() {
         });
 
     function handleOpen(movie) {
-        console.log('Обраний фільм:', movie);
-    }
-
+    setSelectedMovie(movie);
+}
     return (
         <main className="container">
             <Header />
@@ -64,7 +65,12 @@ export default function App() {
     status={status}
 />
             </section>
-
+{selectedMovie && (
+    <Modal
+        movie={selectedMovie}
+        onClose={() => setSelectedMovie(null)}
+    />
+)}
             <Footer />
         </main>
     );

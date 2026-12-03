@@ -1,3 +1,5 @@
+import { Movie } from '../models/Movie.js';
+
 const BASE_URL = 'https://api.testingapis.com/api';
 
 async function request(path, options = {}) {
@@ -12,4 +14,29 @@ async function request(path, options = {}) {
 
 export async function getRawMovies() {
     return request('/Movies');
+}
+
+export function toMovie(raw) {
+    const genres = raw.genres ?? [];
+
+    const genreId = genres.includes('Sci-Fi')
+        ? 1
+        : genres.includes('Fantasy')
+            ? 2
+            : 3;
+
+    return Movie.fromObject({
+        id: raw.id,
+        title: raw.title ?? 'Без назви',
+        description: `Режисер: ${raw.director ?? 'Невідомий'}`,
+        release_year: raw.year ?? null,
+        rating: raw.rating ?? null,
+        poster_url: raw.poster ?? '',
+        genre_id: genreId
+    });
+}
+
+export async function getMovies() {
+    const data = await getRawMovies();
+    return data.map(toMovie);
 }

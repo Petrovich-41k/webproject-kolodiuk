@@ -10,12 +10,33 @@ const catalog = document.querySelector('#catalog');
 const search = document.querySelector('#search');
 const genreButtons = document.querySelectorAll('[data-genre]');
 
+const FILTER_KEY = 'movie-filters';
+
+let savedFilters = {};
+
+try {
+    savedFilters = JSON.parse(
+        localStorage.getItem(FILTER_KEY)
+    ) ?? {};
+} catch {
+    savedFilters = {};
+}
+
 let state = {
-    query: '',
-    category: null,
+    query: savedFilters.query ?? '',
+    category: savedFilters.category ?? null,
+    sort: savedFilters.sort ?? 'title',
     status: 'idle',
     error: null
 };
+
+function saveFilters() {
+    localStorage.setItem(FILTER_KEY, JSON.stringify({
+        query: state.query,
+        category: state.category,
+        sort: state.sort
+    }));
+}
 
 function update() {
     if (state.status === 'loading') {
@@ -47,7 +68,17 @@ function update() {
         .filter(movie =>
             !state.category || movie.genre_id === state.category
         )
-        .sort((a, b) => a.title.localeCompare(b.title, 'uk'));
+        .sort((a, b) => {
+    if (state.sort === 'rating') {
+        return (b.rating ?? 0) - (a.rating ?? 0);
+    }
+
+    if (state.sort === 'year') {
+        return (b.release_year ?? 0) - (a.release_year ?? 0);
+    }
+
+    return a.title.localeCompare(b.title, 'uk');
+});
 
     catalog.innerHTML = renderList(list);
 }
@@ -59,6 +90,7 @@ const delayedLoad = debounce(load, 300);
 search.addEventListener('input', () => {
     controller?.abort();
     state = { ...state, query: search.value };
+    saveFilters();
     delayedLoad();
 });
 
@@ -77,6 +109,7 @@ genreButtons.forEach(button => {
         button.classList.remove('button--ghost');
         button.classList.add('button--primary');
 
+        saveFilters();
         update();
     });
 });
@@ -235,4 +268,40 @@ async function load(force = false) {
 }
 document.querySelector('#refresh')
     .addEventListener('click', () => load(true));
+    const sortSelect = document.querySelector('#sort');
+
+function restoreFilters() {
+    search.value = state.query;
+    sortSelect.value = state.sort;
+
+    genreButtons.forEach(button => {
+        const active =
+            (Number(button.dataset.genre) || null) === state.category;
+
+        button.classList.toggle('button--primary', active);
+        button.classList.toggle('button--ghost', !active);
+    });
+}
+
+sortSelect.addEventListener('change', () => {
+    state = { ...state, sort: sortSelect.value };
+    saveFilters();
+    update();
+});
+
+document.querySelector('#reset-filters')
+    .addEventListener('click', () => {
+        state = {
+            ...state,
+            query: '',
+            category: null,
+            sort: 'title'
+        };
+
+        localStorage.removeItem(FILTER_KEY);
+        restoreFilters();
+        load();
+    });
+
+restoreFilters();
 load();

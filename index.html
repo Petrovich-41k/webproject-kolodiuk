@@ -12,6 +12,30 @@
     <p>Автор: Колодюк Іван, група 5-ІПБ</p>
 
     <section class="ui-kit__section">
+        <h2>Пошук фільмів</h2>
+
+        <div class="field">
+            <label class="field__label" for="search">
+                Назва фільму
+            </label>
+            <input class="field__input" id="search"
+                   type="search" placeholder="Введіть назву фільму">
+        </div>
+
+        <br>
+
+        <button class="button button--primary" data-genre="">
+            Усі фільми
+        </button>
+        <button class="button button--ghost" data-genre="1">
+            Фантастика
+        </button>
+        <button class="button button--ghost" data-genre="2">
+            Фентезі
+        </button>
+    </section>
+
+    <section class="ui-kit__section">
         <h2>Каталог фільмів</h2>
         <div class="ui-kit__grid" id="catalog"></div>
     </section>

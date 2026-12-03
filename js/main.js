@@ -1,6 +1,7 @@
 import { movies } from './data/movies.js';
 import { Store } from './services/store.js';
 import { renderList } from './ui/renderList.js';
+import { validate } from './utils/validate.js';
 
 const store = new Store(movies);
 const catalog = document.querySelector('#catalog');
@@ -76,7 +77,7 @@ function closeModal() {
 
 catalog.addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]');
-    
+
     if (!button) return;
 
     const { action, id } = button.dataset;
@@ -95,5 +96,55 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' &&
         modal.classList.contains('modal--open')) {
         closeModal();
+    }
+});
+const form = document.querySelector('#feedback-form');
+const formResult = document.querySelector('#form-result');
+
+function clearError(input) {
+    const field = input.closest('.field');
+    field.classList.remove('field--invalid');
+    field.querySelector('.field__error').textContent = '';
+    input.removeAttribute('aria-invalid');
+}
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form));
+    const errors = validate(data);
+
+    formResult.textContent = '';
+
+    form.querySelectorAll('input').forEach(clearError);
+
+    if (Object.keys(errors).length > 0) {
+        Object.entries(errors).forEach(([name, message]) => {
+            const input = form.elements[name];
+            const field = input.closest('.field');
+
+            field.classList.add('field--invalid');
+            field.querySelector('.field__error').textContent = message;
+            input.setAttribute('aria-invalid', 'true');
+        });
+
+        form.elements[Object.keys(errors)[0]].focus();
+        return;
+    }
+
+    console.log('Пропозиція фільму:', data);
+
+    formResult.innerHTML = `
+        <div class="alert alert--success">
+            Пропозицію успішно прийнято!
+        </div>
+    `;
+
+    form.reset();
+});
+
+form.addEventListener('input', (event) => {
+    if (event.target.matches('input')) {
+        clearError(event.target);
     }
 });

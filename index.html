@@ -39,6 +39,45 @@
         <h2>Каталог фільмів</h2>
         <div class="ui-kit__grid" id="catalog"></div>
     </section>
+    <section class="ui-kit__section">
+    <h2>Запропонувати фільм</h2>
+
+    <form id="feedback-form" novalidate>
+
+        <div class="field">
+            <label class="field__label" for="name">Ваше ім'я</label>
+            <input class="field__input" id="name" name="name">
+            <span class="field__error"></span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="email">Електронна пошта</label>
+            <input class="field__input" id="email" name="email" type="email">
+            <span class="field__error"></span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="movie">Назва фільму</label>
+            <input class="field__input" id="movie" name="movie">
+            <span class="field__error"></span>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="year">Рік випуску</label>
+            <input class="field__input" id="year" name="year" type="number">
+            <span class="field__error"></span>
+        </div>
+
+        <br>
+
+        <button class="button button--primary" type="submit">
+            Надіслати пропозицію
+        </button>
+
+        <div id="form-result" aria-live="polite"></div>
+
+    </form>
+</section>
 <div class="modal" id="movie-modal">
     <div class="modal__overlay"></div>
 

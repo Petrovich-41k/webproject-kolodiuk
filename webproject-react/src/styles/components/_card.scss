@@ -1,0 +1,64 @@
+@use '../abstracts/variables' as *;
+
+.card {
+    display: grid;
+    gap: $space;
+    padding: $space * 2;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: $radius;
+    box-shadow: $shadow;
+    transition: transform $transition;
+
+    &__image {
+        width: 100%;
+        border-radius: $radius;
+        object-fit: cover;
+    }
+
+    &__title {
+        font-size: $fs-lg;
+        color: var(--color-text);
+    }
+
+    &__text {
+        color: var(--color-text);
+    }
+
+    &__footer {
+        display: flex;
+        gap: $space;
+        justify-content: space-between;
+    }
+
+    &--featured {
+        border: 2px solid var(--color-primary);
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.poster {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: white;
+
+    &--starwars {
+        background: linear-gradient(135deg, #09090b, #991b1b);
+    }
+
+    &--rings {
+        background: linear-gradient(135deg, #172820, #735519);
+    }
+
+    &--hobbit {
+        background: linear-gradient(135deg, #164e36, #624323);
+    }
+}

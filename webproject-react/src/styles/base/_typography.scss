@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+
+body {
+    font-family: $font-base;
+    color: var(--color-text);
+}
+
+p {
+    font-size: $fs-base;
+}

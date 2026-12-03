@@ -1,0 +1,9 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+h1 {
+   color: var(--color-primary);
+    @include respond-to(tablet) {
+        @include flex-center();
+    }
+}

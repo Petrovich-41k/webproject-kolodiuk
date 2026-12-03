@@ -1,0 +1,29 @@
+@use '../abstracts/variables' as *;
+
+.ui-kit {
+    max-width: 1100px;
+    margin: auto;
+    padding: $space * 3;
+    text-align: left;
+
+    &__section {
+        display: grid;
+        gap: $space;
+        margin-bottom: $space * 3;
+        padding: $space * 2;
+        background: var(--color-surface);
+        border-radius: $radius;
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: $space * 2;
+    }
+}

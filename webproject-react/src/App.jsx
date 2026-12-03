@@ -1,3 +1,5 @@
+import { Header } from './components/Header.jsx';
+import { Footer } from './components/Footer.jsx';
 import { MaterialList } from './components/MaterialList.jsx';
 import { Store } from './services/store.js';
 import { movies } from './data/movies.js';
@@ -13,10 +15,7 @@ export default function App() {
 
     return (
         <main className="container">
-            <header>
-                <h1>Кінокаталог</h1>
-                <p>Автор: Колодюк Іван, група 5-ІПБ</p>
-            </header>
+            <Header />
 
             <section className="section">
                 <h2>Каталог фільмів</h2>
@@ -27,9 +26,7 @@ export default function App() {
                 />
             </section>
 
-            <footer>
-                <p>Кінокаталог © 2026</p>
-            </footer>
+            <Footer />
         </main>
     );
 }

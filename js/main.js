@@ -3,6 +3,7 @@ import { Store } from './services/store.js';
 import { renderList } from './ui/renderList.js';
 import { validate } from './utils/validate.js';
 import { getMovies } from './services/api.js';
+import { debounce } from './utils/debounce.js'; 
 
 let store = new Store([]);
 const catalog = document.querySelector('#catalog');
@@ -51,9 +52,14 @@ function update() {
     catalog.innerHTML = renderList(list);
 }
 
+let controller;
+
+const delayedLoad = debounce(load, 300);
+
 search.addEventListener('input', () => {
+    controller?.abort();
     state = { ...state, query: search.value };
-    update();
+    delayedLoad();
 });
 
 genreButtons.forEach(button => {
@@ -177,19 +183,32 @@ form.addEventListener('input', (event) => {
     }
 });
 async function load() {
+    controller?.abort();
+    controller = new AbortController();
+
+    const current = controller;
+
     state = { ...state, status: 'loading', error: null };
     update();
 
     try {
-        const items = await getMovies();
+        const items = await getMovies(state.query, {
+            signal: current.signal
+        });
+
+        if (current.signal.aborted) return;
 
         store = new Store(items);
         state = { ...state, status: 'success' };
 
-        console.log('Завантажено фільмів:', items.length);
     } catch (error) {
-        state = { ...state, status: 'error', error: error.message };
-        console.error(error);
+        if (error.name === 'AbortError' || current.signal.aborted) return;
+
+        state = {
+            ...state,
+            status: 'error',
+            error: error.message
+        };
     }
 
     update();

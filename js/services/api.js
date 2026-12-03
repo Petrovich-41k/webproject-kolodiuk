@@ -12,8 +12,8 @@ async function request(path, options = {}) {
     return response.json();
 }
 
-export async function getRawMovies() {
-    return request('/Movies');
+export async function getRawMovies(query = '', options = {}) {
+    return request(`/Movies?q=${encodeURIComponent(query)}`, options);
 }
 
 export function toMovie(raw) {
@@ -21,9 +21,7 @@ export function toMovie(raw) {
 
     const genreId = genres.includes('Sci-Fi')
         ? 1
-        : genres.includes('Fantasy')
-            ? 2
-            : 3;
+        : genres.includes('Fantasy') ? 2 : 3;
 
     return Movie.fromObject({
         id: raw.id,
@@ -36,7 +34,7 @@ export function toMovie(raw) {
     });
 }
 
-export async function getMovies() {
-    const data = await getRawMovies();
+export async function getMovies(query = '', options = {}) {
+    const data = await getRawMovies(query, options);
     return data.map(toMovie);
 }

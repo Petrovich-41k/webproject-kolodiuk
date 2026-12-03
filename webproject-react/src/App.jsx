@@ -13,6 +13,7 @@ export default function App() {
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState(null);
     const [sort, setSort] = useState('title');
+    const [status, setStatus] = useState('success');
 
     const items = store.search(query)
         .filter(movie => !category || movie.genre_id === category)
@@ -57,7 +58,11 @@ export default function App() {
             <section className="section">
                 <h2>Каталог фільмів</h2>
 
-                <MaterialList items={items} onOpen={handleOpen} />
+                <MaterialList
+    items={items}
+    onOpen={handleOpen}
+    status={status}
+/>
             </section>
 
             <Footer />

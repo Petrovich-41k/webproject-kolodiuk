@@ -1,10 +1,23 @@
-import { genres } from '../data/movies.js';
-
 export function getGenreName(id) {
-    return genres.find(genre => genre.id === id)?.name
-        ?? 'Невідомий жанр';
+    const genres = {
+        1: 'Фантастика',
+        2: 'Фентезі',
+        3: 'Інші жанри'
+    };
+
+    return genres[id] ?? 'Невідомий жанр';
 }
 
 export function formatRating(rating) {
-    return rating.toFixed(1);
+    return rating == null ? 'Немає оцінки' : rating.toFixed(1);
+}
+
+export function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
 }

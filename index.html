@@ -39,7 +39,22 @@
         <h2>Каталог фільмів</h2>
         <div class="ui-kit__grid" id="catalog"></div>
     </section>
+<div class="modal" id="movie-modal">
+    <div class="modal__overlay"></div>
 
+    <div class="modal__window" role="dialog"
+         aria-modal="true" aria-labelledby="modal-title">
+
+        <button class="button button--ghost modal__close"
+                id="close-modal" aria-label="Закрити">×</button>
+
+        <h2 id="modal-title"></h2>
+        <p id="modal-description"></p>
+        <p id="modal-year"></p>
+        <p id="modal-rating"></p>
+
+    </div>
+</div>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

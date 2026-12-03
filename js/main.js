@@ -47,20 +47,53 @@ genreButtons.forEach(button => {
 });
 
 update();
+const modal = document.querySelector('#movie-modal');
+const closeModalButton = document.querySelector('#close-modal');
+
+let lastFocusedButton = null;
+
+function openDetails(id, button) {
+    const movie = store.byId(id);
+    if (!movie) return;
+
+    lastFocusedButton = button;
+
+    document.querySelector('#modal-title').textContent = movie.title;
+    document.querySelector('#modal-description').textContent = movie.description;
+    document.querySelector('#modal-year').textContent =
+        `Рік випуску: ${movie.release_year}`;
+    document.querySelector('#modal-rating').textContent =
+        `Рейтинг: ${movie.rating} / 10`;
+
+    modal.classList.add('modal--open');
+    closeModalButton.focus();
+}
+
+function closeModal() {
+    modal.classList.remove('modal--open');
+    lastFocusedButton?.focus();
+}
+
 catalog.addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]');
-
+    
     if (!button) return;
 
     const { action, id } = button.dataset;
 
     if (action === 'open') {
-        const movie = store.byId(Number(id));
-        alert(movie.getInfo());
+        openDetails(Number(id), button);
     }
 });
-catalog.querySelectorAll('[data-action]').forEach(button => {
-    button.addEventListener('click', () => {
-        console.log('Прямий обробник працює');
-    });
+
+closeModalButton.addEventListener('click', closeModal);
+
+modal.querySelector('.modal__overlay')
+    .addEventListener('click', closeModal);
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' &&
+        modal.classList.contains('modal--open')) {
+        closeModal();
+    }
 });

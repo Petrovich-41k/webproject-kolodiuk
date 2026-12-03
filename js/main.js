@@ -201,7 +201,7 @@ function getErrorMessage(error) {
 
     return 'Не вдалося завантажити фільми';
 }
-async function load() {
+async function load(force = false) {
     controller?.abort();
     controller = new AbortController();
 
@@ -211,9 +211,10 @@ async function load() {
     update();
 
     try {
-        const items = await getMovies(state.query, {
-            signal: current.signal
-        });
+       const items = await getMovies(state.query, {
+    signal: current.signal,
+    force
+});
 
         if (current.signal.aborted) return;
 
@@ -232,5 +233,6 @@ async function load() {
 
     update();
 }
-
+document.querySelector('#refresh')
+    .addEventListener('click', () => load(true));
 load();

@@ -1,3 +1,4 @@
+import { getCache, setCache } from './cache.js';
 import { Movie } from '../models/Movie.js';
 
 const BASE_URL = 'https://api.testingapis.com/api';
@@ -37,6 +38,21 @@ export function toMovie(raw) {
 }
 
 export async function getMovies(query = '', options = {}) {
-    const data = await getRawMovies(query, options);
+    const { force = false, ...fetchOptions } = options;
+
+    if (!force) {
+        const cached = getCache(query);
+
+        if (cached !== null) {
+            console.log('Дані отримано з кешу');
+            return cached.map(toMovie);
+        }
+    }
+
+    const data = await getRawMovies(query, fetchOptions);
+
+    setCache(query, data);
+
+    console.log('Дані отримано з API');
     return data.map(toMovie);
 }
